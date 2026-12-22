@@ -88,6 +88,29 @@
                   <c:BusySpinner />
                 </StackPanel>
               </local:DemoCard>
+              <local:DemoCard Title="Level meter" TypeName="c:BLevelMeter" WebTwin="b-level-meter"
+                              About="A level in lit segments with a peak line; the zones are adjustable (any number, any colour)."
+                              Source="Birko's BLevelMeter, promoted from BardStudio (TASK-672)">
+                <StackPanel Orientation="Horizontal" Spacing="24">
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <c:BLevelMeter x:Name="LevelLive1" Width="16" Height="120" />
+                    <c:BLevelMeter x:Name="LevelLive2" Width="16" Height="120" />
+                    <c:BLevelMeter x:Name="LevelLive3" Width="16" Height="120" />
+                  </StackPanel>
+                  <StackPanel Spacing="8" VerticalAlignment="Center">
+                    <TextBlock Text="Quota 91%" FontSize="12" />
+                    <c:BLevelMeter Level="0.91" PeakLevel="0.91" Orientation="Horizontal" SegmentCount="20" Width="200" Height="12" />
+                    <TextBlock Text="Battery 12% (red when low)" FontSize="12" Margin="0,6,0,0" />
+                    <c:BLevelMeter Level="0.12" Orientation="Horizontal" SegmentCount="20" Width="200" Height="12">
+                      <c:BLevelMeter.Zones>
+                        <c:LevelZone Start="0" Brush="{DynamicResource BColorDangerBrush}" />
+                        <c:LevelZone Start="0.15" Brush="{DynamicResource BColorWarningBrush}" />
+                        <c:LevelZone Start="0.3" Brush="{DynamicResource BColorSuccessBrush}" />
+                      </c:BLevelMeter.Zones>
+                    </c:BLevelMeter>
+                  </StackPanel>
+                </StackPanel>
+              </local:DemoCard>
               <local:DemoCard Title="Dropdown menu" TypeName="Button + MenuFlyout" WebTwin="b-dropdown-menu"
                               About="A button that opens a menu of actions."
                               Source="Avalonia's MenuFlyout, restyled by the Birko tokens">

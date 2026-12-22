@@ -65,6 +65,28 @@ public partial class GalleryView : UserControl
         PopulateOverlays();
         PopulateMobileShell();
         SetupAppRibbon();
+        AnimateLevelMeters();
+    }
+
+    // ── The level meter demo (TASK-672): three meters moving like audio, each peak held a moment, then falling. ──
+    private void AnimateLevelMeters()
+    {
+        var meters = new[] { "LevelLive1", "LevelLive2", "LevelLive3" }.Select(n => this.FindControl<BLevelMeter>(n)).OfType<BLevelMeter>().ToArray();
+        var random = new System.Random(7);
+        var held = new int[meters.Length];
+        var timer = new global::Avalonia.Threading.DispatcherTimer { Interval = System.TimeSpan.FromMilliseconds(60) };
+        timer.Tick += (_, _) =>
+        {
+            for (int i = 0; i < meters.Length; i++)
+            {
+                var m = meters[i];
+                m.Level = System.Math.Clamp(m.Level + (random.NextDouble() - 0.48) * 0.18, 0.05, 1);
+                if (m.Level >= m.PeakLevel) { m.PeakLevel = m.Level; held[i] = 15; }
+                else if (--held[i] <= 0) m.PeakLevel = System.Math.Max(m.Level, m.PeakLevel - 0.02);
+            }
+        };
+        AttachedToVisualTree += (_, _) => timer.Start();
+        DetachedFromVisualTree += (_, _) => timer.Stop();
     }
 
     // ── The header ribbon (TASK-783) ──
