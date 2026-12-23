@@ -47,11 +47,13 @@
                   <Button Content="With tooltip" ToolTip.Tip="A themed tooltip" />
                 </StackPanel>
               </local:DemoCard>
-              <local:DemoCard Title="Badge and tag" TypeName="BBadge · BTag" WebTwin="b-badge, b-tag"
-                              About="Small status labels: a badge for a state, a tag for a category."
+              <local:DemoCard Title="Badge and tag" TypeName="BBadge · BBadgeDanger · BBadgeWarning · BTag" WebTwin="b-badge, b-tag"
+                              About="Small status labels: a badge for a state, a tag for a category. Danger and warning badges have a full-hue edge."
                               Source="ControlThemes in Birko.Xaml.Avalonia, applied to a ContentControl">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <ContentControl Theme="{StaticResource BBadge}" Content="NEW" FontSize="12" />
+                  <ContentControl Theme="{StaticResource BBadgeDanger}" Content="Overdue" FontSize="12" />
+                  <ContentControl Theme="{StaticResource BBadgeWarning}" Content="Due soon" FontSize="12" />
                   <ContentControl Theme="{StaticResource BTag}" Content="draft" FontSize="12" />
                 </StackPanel>
               </local:DemoCard>
