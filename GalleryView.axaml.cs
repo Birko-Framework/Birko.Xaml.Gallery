@@ -59,6 +59,7 @@ public partial class GalleryView : UserControl
         AvaloniaXamlLoader.Load(this);
         PopulateForms();
         PopulateTags();
+        PopulateRating();
         PopulateViewers();
         PopulateComposites();
         PopulateChrome();
@@ -274,6 +275,14 @@ public partial class GalleryView : UserControl
         tags.TagAdded += (_, e) => log.Text = $"added {e.Tag} — {e.Tags.Count} tag(s)";
         tags.TagRemoved += (_, e) => log.Text = $"removed {e.Tag} — {e.Tags.Count} tag(s)";
         tags.TagRejected += (_, e) => log.Text = $"refused {e.Tag}: {(e.Reason == TagRejectReason.Duplicate ? "duplicate" : "max count")}";
+    }
+
+    // TASK-1151: the rating reports each user pick; a programmatic set reports nothing.
+    private void PopulateRating()
+    {
+        var rating = this.FindControl<BRating>("DemoRating")!;
+        var log = this.FindControl<TextBlock>("DemoRatingLog")!;
+        rating.ValueChanged += (_, e) => log.Text = $"rated {e.NewValue} of {rating.EffectiveMaximum} (was {e.OldValue})";
     }
 
     private void PopulateDiff()

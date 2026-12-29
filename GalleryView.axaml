@@ -161,6 +161,20 @@
                   <TextBlock x:Name="DemoTagsLog" TextWrapping="Wrap" Foreground="{DynamicResource BTextSecondaryBrush}" />
                 </StackPanel>
               </local:DemoCard>
+              <local:DemoCard Title="Rating" TypeName="c:BRating" WebTwin="b-rating"
+                              About="Whole stars, 1 to 10 of them; arrows, Home and End move, a click picks, hovering previews. Read-only shows a rating without input; any icon can replace the star."
+                              Source="Birko.Xaml.Avalonia (TASK-1151)">
+                <StackPanel Spacing="8">
+                  <c:BRating x:Name="DemoRating" Value="3" />
+                  <TextBlock x:Name="DemoRatingLog" Text="Pick a rating" Foreground="{DynamicResource BTextSecondaryBrush}" />
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <c:BRating Value="4" IsReadOnly="True" StarSize="16" />
+                    <c:BRating Value="2" IsEnabled="False" StarSize="16" />
+                    <c:BRating Value="7" Maximum="10" StarSize="16" />
+                  </StackPanel>
+                  <c:BRating Value="2" Icon="M12 21s-7.5-4.6-9.6-9.2C1 8.7 3 5 6.6 5c2 0 3.5 1.1 4.4 2.6C11.9 6.1 13.4 5 15.4 5 19 5 21 8.7 19.6 11.8 17.5 16.4 12 21 12 21z" />
+                </StackPanel>
+              </local:DemoCard>
               <local:DemoCard Title="Tree" TypeName="TreeView" WebTwin="b-tree-menu"
                               About="A nested list that expands and collapses."
                               Source="Avalonia's TreeView, restyled by the Birko tokens">
