@@ -10,7 +10,7 @@
 
   <!-- TASK-783: laid out like Birko.Web.Playground — a Birko Ribbon as the header (Gallery picks a section, Appearance
        the theme, Help the About and the links), and every control in a card that says what it is (DemoCard). -->
-  <Panel>
+  <Panel x:Name="GalleryRoot">
     <DockPanel>
 
       <!-- The header is Birko's own Ribbon, dogfooded. Ctrl+F1 and the Alt key tips are off here: both are
@@ -88,6 +88,17 @@
                 <StackPanel Orientation="Horizontal" Spacing="20">
                   <ProgressBar Value="60" Maximum="100" Width="180" VerticalAlignment="Center" />
                   <c:BusySpinner />
+                </StackPanel>
+              </local:DemoCard>
+              <local:DemoCard Title="Toast" TypeName="DialogService.Notify" WebTwin="b-toast"
+                              About="A short message in the corner that goes by itself. With an action (Undo) it stays 10 s and waits while the pointer or the keyboard is on it."
+                              Source="Birko.Xaml.Avalonia's DialogService (TASK-1152: the action)">
+                <StackPanel Spacing="8">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="ToastPlain" Content="Show a toast" />
+                    <Button x:Name="ToastUndo" Content="Delete with Undo" />
+                  </StackPanel>
+                  <TextBlock x:Name="ToastLog" Text="Nothing undone yet" Foreground="{DynamicResource BTextSecondaryBrush}" />
                 </StackPanel>
               </local:DemoCard>
               <local:DemoCard Title="Level meter" TypeName="c:BLevelMeter" WebTwin="b-level-meter"

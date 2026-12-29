@@ -60,6 +60,7 @@ public partial class GalleryView : UserControl
         PopulateForms();
         PopulateTags();
         PopulateRating();
+        PopulateToast();
         PopulateViewers();
         PopulateComposites();
         PopulateChrome();
@@ -283,6 +284,17 @@ public partial class GalleryView : UserControl
         var rating = this.FindControl<BRating>("DemoRating")!;
         var log = this.FindControl<TextBlock>("DemoRatingLog")!;
         rating.ValueChanged += (_, e) => log.Text = $"rated {e.NewValue} of {rating.EffectiveMaximum} (was {e.OldValue})";
+    }
+
+    // TASK-1152: the toast, plain and with an Undo action, through the DialogService an app would use.
+    private void PopulateToast()
+    {
+        var dialogs = new Birko.Xaml.Avalonia.Dialogs.DialogService(() => this.FindControl<Panel>("GalleryRoot"));
+        var log = this.FindControl<TextBlock>("ToastLog")!;
+        var undone = 0;
+        this.FindControl<Button>("ToastPlain")!.Click += (_, _) => dialogs.Notify("Saved", Birko.Xaml.Core.Dialogs.NotifyVariant.Success);
+        this.FindControl<Button>("ToastUndo")!.Click += (_, _) => dialogs.Notify("Photo deleted",
+            new Birko.Xaml.Core.Dialogs.NotifyAction(() => log.Text = $"Undo ran ({++undone})"));
     }
 
     private void PopulateDiff()
