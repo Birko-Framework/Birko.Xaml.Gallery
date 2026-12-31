@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
@@ -60,6 +61,7 @@ public partial class GalleryView : UserControl
         PopulateForms();
         PopulateTags();
         PopulateRating();
+        PopulateTemplatedCombo();
         PopulateToast();
         PopulateViewers();
         PopulateComposites();
@@ -68,6 +70,19 @@ public partial class GalleryView : UserControl
         PopulateMobileShell();
         SetupAppRibbon();
         AnimateLevelMeters();
+    }
+
+    // ── Framework TASK-1169: a ComboBox whose items are drawn by an item template, closed and open alike. ──
+    private void PopulateTemplatedCombo()
+    {
+        var combo = this.FindControl<ComboBox>("TemplatedCombo")!;
+        combo.ItemsSource = new[]
+        {
+            new SwatchChoice("Ocean", Brushes.SteelBlue),
+            new SwatchChoice("Forest", Brushes.SeaGreen),
+            new SwatchChoice("Sunset", Brushes.Coral),
+        };
+        combo.SelectedIndex = 0;
     }
 
     // ── The level meter demo (TASK-672): three meters moving like audio, each peak held a moment, then falling. ──
@@ -617,3 +632,6 @@ public partial class GalleryView : UserControl
     private void OnOpenPalette(object? sender, RoutedEventArgs e) =>
         this.FindControl<CommandPalette>("DemoPalette")!.IsOpen = true;
 }
+
+/// <summary>An item of the templated ComboBox demo (framework TASK-1169); its ToString is the record text the fix hides.</summary>
+public sealed record SwatchChoice(string Name, IBrush Brush);

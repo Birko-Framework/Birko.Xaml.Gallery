@@ -65,11 +65,25 @@
               <local:DemoCard Title="Combo box" TypeName="ComboBox" WebTwin="b-select"
                               About="Pick one value from a dropdown list."
                               Source="Avalonia's ComboBox, restyled by the Birko tokens">
-                <ComboBox SelectedIndex="0" HorizontalAlignment="Stretch">
-                  <ComboBoxItem Content="First option" />
-                  <ComboBoxItem Content="Second option" />
-                  <ComboBoxItem Content="Third option" />
-                </ComboBox>
+                <StackPanel Spacing="8">
+                  <ComboBox SelectedIndex="0" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="First option" />
+                    <ComboBoxItem Content="Second option" />
+                    <ComboBoxItem Content="Third option" />
+                  </ComboBox>
+                  <!-- Framework TASK-1169: items through an item template. Closed, the box shows the same dot and name as the
+                       row; before the fix it showed the record's text. -->
+                  <ComboBox x:Name="TemplatedCombo" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="local:SwatchChoice">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <Border Width="12" Height="12" CornerRadius="6" Background="{Binding Brush}" VerticalAlignment="Center" />
+                          <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
               </local:DemoCard>
               <local:DemoCard Title="Choices" TypeName="CheckBox · RadioButton · ToggleSwitch"
                               WebTwin="b-checkbox, b-radio, b-switch"
