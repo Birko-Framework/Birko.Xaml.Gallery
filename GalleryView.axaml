@@ -197,6 +197,11 @@
                     <c:BRating Value="2" IsEnabled="False" StarSize="16" />
                     <c:BRating Value="7" Maximum="10" StarSize="16" />
                   </StackPanel>
+                  <!-- Framework TASK-1175 (for Latent): with AllowClear a click on the current star clears the rating. -->
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <c:BRating x:Name="ClearableRating" Value="3" AllowClear="True" />
+                    <TextBlock x:Name="ClearableRatingLog" Text="AllowClear: click the current star" VerticalAlignment="Center" Foreground="{DynamicResource BTextSecondaryBrush}" />
+                  </StackPanel>
                   <c:BRating Value="2" Icon="M12 21s-7.5-4.6-9.6-9.2C1 8.7 3 5 6.6 5c2 0 3.5 1.1 4.4 2.6C11.9 6.1 13.4 5 15.4 5 19 5 21 8.7 19.6 11.8 17.5 16.4 12 21 12 21z" />
                 </StackPanel>
               </local:DemoCard>

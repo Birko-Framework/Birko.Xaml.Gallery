@@ -299,6 +299,9 @@ public partial class GalleryView : UserControl
         var rating = this.FindControl<BRating>("DemoRating")!;
         var log = this.FindControl<TextBlock>("DemoRatingLog")!;
         rating.ValueChanged += (_, e) => log.Text = $"rated {e.NewValue} of {rating.EffectiveMaximum} (was {e.OldValue})";
+        var clearable = this.FindControl<BRating>("ClearableRating")!;
+        var clearLog = this.FindControl<TextBlock>("ClearableRatingLog")!;
+        clearable.ValueChanged += (_, e) => clearLog.Text = e.NewValue == 0 ? $"cleared (was {e.OldValue}): {clearable.AccessibleName}" : $"rated {e.NewValue} (was {e.OldValue})";
     }
 
     // TASK-1152: the toast, plain and with an Undo action, through the DialogService an app would use.
